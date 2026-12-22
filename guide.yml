@@ -100,22 +100,6 @@ spots:
     why: Shanghai's original craft beer pioneer set in a leafy French Concession villa with a relaxed courtyard.
     tip: Order a tasting flight to try their local brews.
 
-  # 拳击猫的候选替代。同意就把 show: false 这行删掉。
-  - id: goose-island
-    show: false
-    category: drinks
-    name: Goose Island Brewhouse
-    cn: 鹅岛精酿啤酒餐厅
-    summary: Fresh beer, brewed on site
-    price: $$
-    hours: { daily: 11:00-01:00 }
-    address: 209 Maoming North Rd
-    address_cn: 静安区茂名北路209号
-    phone: +86 21 6219 0268
-    why: >
-      The Chicago brewery's Shanghai brewpub, with beer made on site and a full food menu. An easy night off from cocktails.
-    tip: Good for a group. It sits just off Nanjing West Road.
-
   # ---------- Eats & Late Night ----------
   - id: jia-jia
     category: eats
