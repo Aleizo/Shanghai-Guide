@@ -1,0 +1,559 @@
+# 上海指南的全部内容都在这个文件里。改完点 Commit changes，约一分钟后网页更新。
+#
+# 改动时注意：
+#   - 缩进用空格，和上下条目对齐；冒号后面留一个空格
+#   - 时间用 24 小时制，如 17:30-01:00（01:00 表示次日凌晨）
+#   - 想暂时藏起一个地点，加一行  show: false
+#   - 新增地点：复制一整段（从 "- id" 到下一个 "- id" 之前），改 id 和内容
+#   - cover 是没有照片时封面上的两个字
+#   - 换照片：把图片传到 photos 文件夹，再把文件名写到 photo
+# 写错了也不要紧：检查不通过时，网页会保持上一版，GitHub 会发邮件说明哪里错了。
+#
+# hours 的写法：
+#   hours: always                         全天开放
+#   hours: unknown                        时间不确定，页面不显示营业状态
+#   hours: { daily: 10:00-17:00 }
+#   hours: { mon-thu: 18:00-01:30, fri-sat: 18:00-02:30, sun: closed }
+#   hours: { daily: "11:00-13:30, 17:30-22:00" }     一天两段时要加引号
+
+title: Shanghai Field Guide
+tagline: "The no-fluff shortlist: skylines, speakeasies, soup dumplings, and zero tourist traps."
+checked: December 2026
+
+# 老板们住的酒店。填好后，他们一打开就有“回酒店”的司机卡，不用自己输入。
+# 去掉行首的 # 再改成真实信息，可以写多家：
+hotels: []
+# hotels:
+#   - name: Hotel name in English
+#     cn: 酒店中文名
+#     address_cn: 某某区某某路 1 号
+
+areas:
+  bund: Bund & People's Square
+  ffc: French Concession
+  jingan: Jing'an
+  pudong: Pudong
+  out: Further out
+
+categories:
+  - { id: drinks, title: Drinks & Skyline, subtitle: "Rooftop, jazz, speakeasy", emoji: 🥃 }
+  - { id: eats, title: Eats & Late Night, subtitle: "Dumplings, Yunnan, skewers", emoji: 🥟 }
+  - { id: history, title: History & Walks, subtitle: "The Bund, posters, French Concession, WWII", emoji: 🏛️ }
+  - { id: tech, title: 'Tech & "Future" Stuff', subtitle: "Maglev, EVs, cyberpunk temple", emoji: ⚡ }
+  - { id: unwind, title: Unwind & Day Trips, subtitle: "Tailors, massage, water towns", emoji: 🧵 }
+
+spots:
+  # ---------- Drinks & Skyline ----------
+  - id: flair
+    category: drinks
+    area: pudong
+    name: Flair Rooftop
+    cn: 丽思卡尔顿酒店 Flair 餐厅酒吧
+    summary: Terrace bar level with the Pearl Tower
+    price: $$$
+    cost: Dinner tables start at ¥1,680 for two indoors, ¥2,288 on the terrace.
+    hours: { sun-thu: 12:00-01:00, fri-sat: 12:00-02:00 }
+    good: [evening, late]
+    address: 58F, The Ritz-Carlton Shanghai, Pudong, 8 Century Ave
+    address_cn: 浦东新区 世纪大道8号 国金中心 丽思卡尔顿酒店 58楼
+    phone: +86 21 2020 1778
+    cover: 丽思
+    photo: flair.jpg
+    why: >
+      Open-air 58th-floor terrace staring dead-on at the Oriental Pearl Tower and the Bund.
+      Skip the $30 observation decks and put that money toward a solid drink with a far better atmosphere.
+    tip: >
+      Book a terrace table and arrive before sunset. Smart casual, and 18 or older after 5:30 PM.
+
+  - id: peace-hotel-jazz
+    category: drinks
+    area: bund
+    name: Jazz Bar at Fairmont Peace Hotel
+    cn: 和平饭店 爵士酒吧
+    summary: 1930s room, house jazz band every night
+    price: $$$
+    cost: Expect a minimum spend, last listed at ¥418 a person.
+    hours: { daily: 18:00-00:00 }
+    hours_note: The band plays from about 7 to 11:30 PM.
+    good: [evening, late]
+    address: 1F, Fairmont Peace Hotel, 20 Nanjing East Rd
+    address_cn: 黄浦区南京东路20号 和平饭店1楼
+    phone: +86 21 6138 6888
+    cover: 爵士
+    photo: peace-hotel-jazz.jpg
+    why: >
+      Old-school 1930s Art Deco wood-paneled room where the Old Jazz Band plays standards every night.
+      Feels like stepping onto a film set.
+    tip: >
+      Call ahead for a table near the band. The early set is mellow, the later one livelier.
+
+  - id: speak-low
+    category: drinks
+    area: ffc
+    name: Speak Low
+    cn: 彼楼 Speak Low
+    summary: Cocktail bar hidden behind a barware shop
+    price: $$$
+    cost: Cocktails run about ¥85 to ¥130.
+    hours: { sun-thu: 18:00-01:30, fri-sat: 18:00-02:30 }
+    good: [evening, late]
+    address: 579 Fuxing Middle Rd
+    address_cn: 黄浦区复兴中路579号
+    phone: +86 21 6416 0133
+    cover: 彼楼
+    photo: speak-low.jpg
+    why: >
+      One of Asia's best-known cocktail bars, hidden behind a bartending supply shop.
+      Each floor up gets darker, quieter, and more serious about spirits.
+    tip: >
+      There's no sign. Walk into the OCHO shop and look for the bookshelf at the back: part of it is the door.
+      Call ahead on weekends.
+
+  # 拳击猫复兴西路店已关闭（SmartShanghai 标注 venue has closed），先藏起来。
+  - id: boxing-cat
+    show: false
+    category: drinks
+    area: ffc
+    name: Boxing Cat Brewery
+    cn: 拳击猫精酿啤酒屋
+    summary: Craft beer in a French Concession villa
+    price: $$
+    hours: { daily: 11:30-01:00 }
+    good: [afternoon, evening]
+    address: 82 Fuxing West Rd
+    address_cn: 徐汇区复兴西路82号
+    why: Shanghai's original craft beer pioneer set in a leafy French Concession villa with a relaxed courtyard.
+    tip: Order a tasting flight to try their local brews.
+
+  # 拳击猫的候选替代。同意就把 show: false 这行删掉。
+  - id: goose-island
+    show: false
+    category: drinks
+    area: jingan
+    name: Goose Island Brewhouse
+    cn: 鹅岛精酿啤酒餐厅
+    summary: Beer brewed on site, burgers, big tables
+    price: $$
+    hours: { daily: 11:00-01:00 }
+    good: [afternoon, evening, late]
+    address: 209 Maoming North Rd
+    address_cn: 静安区茂名北路209号
+    phone: +86 21 6219 0268
+    why: >
+      The Chicago brewery's Shanghai brewpub, with beer made on site and a full food menu. An easy night off from cocktails.
+    tip: Good for a group. It sits just off Nanjing West Road.
+
+  # ---------- Eats & Late Night ----------
+  - id: jia-jia
+    category: eats
+    area: bund
+    name: Jia Jia Tang Bao
+    cn: 佳家汤包（黄河路店）
+    summary: Soup dumplings, no frills, worth the line
+    price: $
+    cost: About ¥40 a person.
+    hours: { daily: 07:30-20:30 }
+    good: [morning, afternoon]
+    address: 127 Huanghe Rd
+    address_cn: 黄浦区黄河路127号
+    phone: +86 173 0210 6447
+    cover: 汤包
+    photo: jia-jia.jpg
+    why: >
+      Zero-frills, loud, fast-moving local institution for soup dumplings (xiaolongbao).
+      Paper-thin skins, rich broth, and way better than the touristy mall chains.
+    tip: >
+      Order the crab and pork (蟹粉鲜肉) with shredded ginger. Come before 10 AM to beat the line, and bring some cash in case your phone won't pay.
+
+  - id: yangs-dumpling
+    category: eats
+    area: bund
+    name: Yang's Fry Dumpling
+    cn: 小杨生煎（黄河路店）
+    summary: Pan-fried pork buns with scalding broth
+    price: $
+    hours: { daily: 06:30-22:00 }
+    good: [morning, afternoon, evening]
+    address: 97 Huanghe Rd
+    address_cn: 黄浦区黄河路97号
+    phone: +86 21 5375 1793
+    cover: 生煎
+    photo: yangs-dumpling.jpg
+    why: >
+      A short walk from Jia Jia, so hit both in one lunch run.
+      Pan-fried shengjianbao with crispy bottoms and scalding hot pork broth inside.
+    tip: >
+      Bite a tiny hole in the top and slurp the soup first, or it goes straight onto your shirt.
+      If this branch is shut, try 178 Ningbo Rd (宁波路178号), near the Bund.
+
+  - id: lost-heaven
+    category: eats
+    area: bund
+    name: Lost Heaven on the Bund
+    cn: 花马天堂云南餐厅（外滩店）
+    summary: Moody Yunnan dinner, steps from the Bund
+    price: $$$
+    cost: Mains about ¥70 to ¥190.
+    hours: { daily: "11:00-13:30, 17:30-22:00" }
+    good: [evening]
+    address: 17 Yan'an East Rd
+    address_cn: 黄浦区延安东路17号
+    phone: +86 21 6330 0967
+    cover: 云南
+    photo: lost-heaven.jpg
+    why: >
+      Moody, dimly lit rooms serving bold, aromatic Yunnan food from China's southwest border.
+      The sit-down dinner to pair with a walk on the Bund.
+    tip: >
+      Get the Dali-style chicken with chilli and the wild vegetable pancakes. Book ahead for dinner.
+
+  - id: long-time-ago
+    category: eats
+    area: ffc
+    name: Long Time Ago Lamb Skewers
+    cn: 很久以前羊肉串（陕西南路店）
+    summary: Grill-at-your-table lamb and cold beer
+    price: $$
+    cost: About ¥100 a person.
+    hours: { daily: 11:00-01:00 }
+    good: [evening, late]
+    address: 3F, 141 Shaanxi South Rd (opposite iapm mall)
+    address_cn: 黄浦区 陕西南路141号3楼（环贸iapm对面）
+    cover: 烤串
+    photo: long-time-ago.jpg
+    why: >
+      High-energy late-night Chinese BBQ. Self-turning charcoal grills right at your table,
+      cumin-dusted Inner Mongolian lamb skewers, and ice-cold beer.
+    tip: >
+      No bookings, and evenings can mean a two-hour wait. Pull a queue number early, then come back.
+      For a later night, the branch at 830 Nanjing East Rd runs until 3 AM.
+
+  # ---------- History & Walks ----------
+  - id: the-bund
+    category: history
+    area: bund
+    name: The Bund Evening Walk
+    cn: 外白渡桥（外滩）
+    summary: The skyline walk everyone should do once
+    price: Free
+    hours: always
+    hours_note: In winter the lights run 6 to 10 PM. They start later in summer.
+    good: [evening]
+    address: Zhongshan East 1st Rd, starting at Waibaidu Bridge
+    address_cn: 黄浦区中山东一路 近北京东路
+    cover: 外滩
+    photo: the-bund.jpg
+    why: >
+      1920s neoclassical banks on one side, Blade Runner skyscrapers across the river on the other.
+      Easily one of the greatest urban walks on earth.
+    tip: >
+      Start at Waibaidu Bridge (north end) around 6:45 PM and walk south. Be done by 10 PM, when the skyline goes dark.
+
+  - id: propaganda-poster
+    category: history
+    area: jingan
+    name: Shanghai Propaganda Poster Art Centre
+    cn: 上海宣传画艺术中心
+    summary: Mao-era posters inside an office block
+    price: $
+    cost: ¥20 entry.
+    hours: { daily: 10:00-17:00 }
+    last_entry: 16:30
+    good: [morning, afternoon]
+    address: Room K, 7F, East Tower, 726 Yan'an West Rd
+    address_cn: 长宁区延安西路726号 华敏翰尊国际 东楼7楼K座
+    phone: +86 21 6211 1845
+    cover: 海报
+    photo: propaganda-poster.jpg
+    why: >
+      A private museum tucked inside an office building, with original 1950s to 1970s posters.
+      Surprisingly gripping modern history you won't see in state museums.
+    tip: >
+      No sign on the street: go into the lobby and take the East Tower lift to 7.
+      The gift shop beats any airport souvenir.
+
+  - id: french-concession
+    category: history
+    area: ffc
+    name: Former French Concession Stroll
+    cn: 武康大楼
+    summary: Plane trees, old mansions, good coffee
+    price: Free
+    hours: always
+    hours_note: Best between 10 AM and 5 PM, when the cafés are open.
+    good: [morning, afternoon]
+    address: Wukang Mansion, then Wukang Rd and Anfu Rd
+    address_cn: 徐汇区淮海中路1850号（近武康路）
+    cover: 武康
+    photo: french-concession.jpg
+    why: >
+      Leafy plane-tree avenues, 1920s mansions, indie coffee roasters, and great people-watching.
+      Feels more like a laid-back European neighborhood than a 25-million-person megacity.
+    tip: >
+      Start at the wedge-shaped Wukang Mansion, walk north up Wukang Rd, then hang a right onto Anfu Rd for espresso and boutiques.
+
+  - id: jewish-refugees
+    category: history
+    area: bund
+    name: Shanghai Jewish Refugees Museum
+    cn: 上海犹太难民纪念馆
+    summary: How the city sheltered 20,000 refugees
+    price: $
+    cost: ¥20 entry.
+    hours: { mon: closed, tue-sun: 09:00-17:00 }
+    last_entry: 16:00
+    good: [morning, afternoon]
+    address: 62 Changyang Rd, Hongkou (15 min by car from the Bund)
+    address_cn: 虹口区长阳路62号
+    phone: +86 21 5513 3186
+    cover: 虹口
+    photo: jewish-refugees.jpg
+    why: >
+      Built around the restored Ohel Moishe Synagogue, this museum tells the lesser-known WWII story of how
+      Shanghai sheltered about 20,000 European Jewish refugees when other countries closed their doors.
+    tip: Bring your passport, tickets are issued against ID. Budget 60 to 90 minutes.
+
+  # ---------- Tech & "Future" Stuff ----------
+  - id: maglev
+    category: tech
+    area: pudong
+    name: Shanghai Maglev Train
+    cn: 磁浮龙阳路站
+    summary: Airport to the city edge at 186 mph
+    price: $
+    cost: ¥50 one way, ¥40 with a same-day flight ticket.
+    hours: { daily: 07:00-21:40 }
+    good: []
+    address: Pudong Airport to Longyang Rd Station
+    address_cn: 浦东新区 磁浮龙阳路站（地铁龙阳路站旁）
+    cover: 磁浮
+    photo: maglev.jpg
+    why: >
+      A train that floats. It hits 300 km/h (186 mph) and covers the 30 km from the airport in about 8 minutes.
+    tip: >
+      Take it on arrival at Pudong, then a DiDi from Longyang Rd to your hotel.
+      Buy at the counter and show your boarding pass: the discount isn't offered unless you ask.
+
+  # 原来写的兴业太古汇蔚来中心已于 2026-08-31 关闭，改到上海中心大厦的蔚来展厅。
+  - id: ev-showrooms
+    category: tech
+    area: pudong
+    name: Chinese EV Showroom (NIO)
+    cn: 上海中心大厦 蔚来汽车展厅
+    summary: Sit in the cars you can't buy at home
+    price: Free
+    hours: unknown
+    hours_note: Expect mall hours, roughly 10 AM to 9 PM.
+    good: [morning, afternoon]
+    address: Shanghai Tower, 501 Yincheng Middle Rd, Lujiazui
+    address_cn: 浦东新区银城中路501号 上海中心大厦
+    cover: 蔚来
+    photo: ev-showrooms.jpg
+    why: >
+      Whether you're a car guy or not, a Chinese EV showroom is a genuine eye-opener.
+      The battery-swap tech, interiors, and software are wild to see up close.
+    tip: >
+      No booking needed to look around and sit in the cars. The members' lounge is for owners.
+      Easy to pair with sunset at Flair, a few minutes' walk away.
+
+  - id: jingan-temple
+    category: tech
+    area: jingan
+    name: Jing'an Temple
+    cn: 静安寺
+    summary: Gold temple wedged between skyscrapers
+    price: $
+    cost: ¥50 entry.
+    hours: { daily: 07:30-17:00 }
+    good: [morning, afternoon]
+    address: 1686 Nanjing West Rd
+    address_cn: 静安区南京西路1686号
+    phone: +86 21 6256 6366
+    cover: 静安
+    photo: jingan-temple.jpg
+    why: >
+      A gleaming gold Buddhist temple wedged between luxury malls and glass skyscrapers.
+      Pure cyberpunk contrast, especially around dusk.
+    tip: >
+      Pay to walk the courtyard, or get the free photo from across Nanjing West Rd, by Jing'an Park.
+
+  # ---------- Unwind & Day Trips ----------
+  - id: fabric-market
+    category: unwind
+    area: bund
+    name: South Bund Fabric Market
+    cn: 南外滩轻纺面料市场
+    summary: Custom suits and shirts, made in days
+    price: $$
+    cost: Suits start around ¥1,500.
+    hours: { daily: 09:00-18:00 }
+    good: [morning, afternoon]
+    address: 399 Lujiabang Rd
+    address_cn: 黄浦区陆家浜路399号
+    cover: 裁缝
+    photo: fabric-market.jpg
+    why: >
+      Floors of independent tailors making suits, cashmere coats, and dress shirts for a fraction of US prices.
+    tip: >
+      Go on Day 1 and give your flight date before you pay: you want time for a fitting.
+      Bring photos of cuts you like, and bargain politely.
+
+  - id: dragonfly
+    category: unwind
+    area: ffc
+    name: Dragonfly Therapeutic Retreat
+    cn: 悠庭保健会所（新乐路店）
+    summary: Clean, calm massage after a long walk
+    price: $$
+    cost: A 60-minute foot massage runs about ¥275.
+    hours: { daily: 10:00-23:00 }
+    good: [afternoon, evening]
+    address: 206 Xinle Rd
+    address_cn: 徐汇区新乐路206号
+    phone: +86 21 5403 9982
+    cover: 悠庭
+    photo: dragonfly.jpg
+    why: >
+      Clean, upscale, English-friendly, zero-sketchiness spa chain.
+      After 20,000 steps a day on concrete, 90 minutes here hits like magic.
+    tip: Call ahead. Ask for medium or firm pressure depending on how brave you're feeling.
+
+  - id: zhujiajiao
+    category: unwind
+    area: out
+    name: Zhujiajiao Water Town
+    cn: 朱家角古镇
+    summary: Canals and stone bridges, half a day
+    price: $
+    cost: Free to walk in. Gardens and boats are extra.
+    hours: { daily: 08:30-16:30 }
+    hours_note: These are the ticketed sights. The streets never close.
+    good: [morning]
+    address: Zhujiajiao Ancient Town, Qingpu (60 to 90 min by car)
+    address_cn: 青浦区朱家角古镇景区
+    cover: 水乡
+    photo: zhujiajiao.jpg
+    why: >
+      1,700-year-old canal town with stone bridges and wooden boats.
+      Old-world China without burning a whole travel day.
+    tip: >
+      Go on a weekday before 10 AM, by DiDi or Metro Line 17. Skip the main bridge shops, duck into the back alleys, and grab tea by the canal.
+
+  - id: suzhou
+    category: unwind
+    area: out
+    name: Suzhou Bullet Train Day Trip
+    cn: 上海虹桥站（火车站）
+    summary: Classical gardens, half an hour by rail
+    price: $$
+    cost: Trains from about ¥31 each way. The garden is ¥70 to ¥80.
+    hours: { daily: 06:00-22:00 }
+    hours_note: Trains leave all day.
+    good: [morning]
+    address: Leaves from Shanghai Hongqiao Railway Station
+    address_cn: 闵行区申贵路1500号 上海虹桥站 出发层
+    cover: 苏州
+    photo: suzhou.jpg
+    why: >
+      A 25 to 40 minute bullet train to UNESCO-listed gardens and the old canals of Pingjiang Road.
+      Feels like another century.
+    tip: >
+      Book the train to Suzhou, not Suzhou North, and reserve the Humble Administrator's Garden 1 to 7 days ahead.
+      Your passport is your ticket: use the staffed lane at the gates.
+
+# 现成的路线。spot 填上面的 id；没有对应地点的一步，只写 text。
+days:
+  - id: first-evening
+    title: First evening
+    subtitle: Dinner, the skyline, live jazz. All on foot.
+    stops:
+      - { time: "5:30 PM", spot: lost-heaven, text: Early dinner, before the crowd. }
+      - { time: "7:15 PM", spot: the-bund, text: "Walk north along the river, about 15 minutes." }
+      - { time: "8:30 PM", spot: peace-hotel-jazz, text: The band is on until about 11:30. }
+  - id: temple-to-cocktails
+    title: Temple to cocktails
+    subtitle: Jing'an and the French Concession, with short rides between.
+    stops:
+      - { time: "10 AM", spot: jingan-temple, text: "Forty minutes is plenty." }
+      - { time: "11 AM", spot: propaganda-poster, text: "About an hour." }
+      - { time: "1 PM", spot: french-concession, text: "Lunch and coffee on Anfu Rd." }
+      - { time: "4 PM", spot: dragonfly, text: Rest your feet. }
+      - { time: "6 PM", spot: long-time-ago, text: Pull a queue number while you're at the massage. }
+      - { time: "9 PM", spot: speak-low, text: Nightcap behind the bookshelf. }
+  - id: dumplings-to-sunset
+    title: Dumplings to sunset
+    subtitle: Not on a Monday, when the museum is shut.
+    stops:
+      - { time: "9 AM", spot: jia-jia, text: Soup dumplings for breakfast. }
+      - { time: "10:30 AM", spot: jewish-refugees, text: Bring your passport. }
+      - { time: "2 PM", spot: fabric-market, text: Get measured. }
+      - { time: "4:30 PM", spot: flair, text: Be on the terrace before the sun goes. }
+  - id: suzhou-day
+    title: A day in Suzhou
+    subtitle: Reserve the train and the garden first.
+    stops:
+      - { time: "9 AM", spot: suzhou, text: Bullet train from Hongqiao. }
+      - { time: "10:30 AM", text: "Humble Administrator's Garden, in your booked slot." }
+      - { time: "1 PM", text: "Lunch and canals on Pingjiang Road, a short walk away." }
+      - { time: "4 PM", text: Train back in time for dinner. }
+
+# 除酒店外常去的地方，点开就是司机卡
+rides:
+  - { id: pvg, name: Pudong Airport (PVG), cn: 浦东国际机场, address_cn: 国际出发, note: "Check your terminal, T1 or T2" }
+  - { id: sha, name: Hongqiao Airport (SHA), cn: 虹桥国际机场, address_cn: 出发层, note: "Check your terminal, T1 or T2" }
+  - { id: hq-rail, name: Hongqiao Railway Station, cn: 上海虹桥站（火车站）, address_cn: 出发层, note: Bullet trains }
+
+checklist:
+  - id: chk-pay
+    title: Alipay and WeChat
+    detail: >
+      Download both before you fly, verify with your passport, and link a Visa or Mastercard.
+      Nearly everything is paid by QR code. Payments over ¥200 carry a 3% card fee.
+      Keep about ¥500 in cash as backup.
+  - id: chk-didi
+    title: DiDi for rides
+    detail: >
+      Open Alipay and search "DiDi". It uses the card you already linked and needs no Chinese phone number.
+      Prefer full English? Get the separate DiDi app and sign up with your own number.
+  - id: chk-maps
+    title: A map that works here
+    iphone: >
+      Apple Maps works well in China, with accurate transit and walking routes.
+      Google Maps doesn't: its pins sit off the real streets.
+    android: >
+      Install Amap (高德地图) and switch it to English. Google Maps is blocked on local networks, and its pins sit off the real streets.
+    other: >
+      Use Apple Maps on iPhone, or Amap (高德地图) on Android. Google Maps pins sit off the real streets here.
+  - id: chk-esim
+    title: A travel eSIM
+    detail: >
+      Buy a China eSIM (Airalo, Holafly, Nomad) and install it before you fly. Gmail, WhatsApp, and Instagram
+      normally work on its data. They won't on hotel Wi-Fi, so turn Wi-Fi off when an app won't load.
+  - id: chk-passport
+    title: Passport on you
+    detail: Trains, museums, and hotels all ask for the real thing. A photo won't do.
+
+phrases:
+  - group: In the car
+    items:
+      - { id: ph-meter, en: Please use the meter, cn: 请打表, say: Qǐng dǎ biǎo }
+      - { id: ph-stop, en: Please stop here, cn: 请在这里停车, say: Qǐng zài zhèlǐ tíngchē }
+      - { id: ph-trunk, en: Please open the trunk, cn: 请打开后备箱, say: Qǐng dǎkāi hòubèixiāng }
+  - group: At the table
+    items:
+      - { id: ph-nospicy, en: "Not spicy, please", cn: 不要辣, say: Bú yào là }
+      - { id: ph-mild, en: A little spicy is fine, cn: 微辣, say: Wēi là }
+      - { id: ph-menu, en: Do you have an English menu?, cn: 有英文菜单吗？, say: Yǒu Yīngwén càidān ma? }
+      - { id: ph-beer, en: "An ice cold beer, please", cn: 请给我一瓶冰啤酒, say: Qǐng gěi wǒ yì píng bīng píjiǔ }
+      - { id: ph-peanut, en: I'm allergic to peanuts, cn: 我对花生过敏, say: Wǒ duì huāshēng guòmǐn }
+      - { id: ph-shellfish, en: I'm allergic to shrimp and crab, cn: 我对虾和螃蟹过敏, say: Wǒ duì xiā hé pángxiè guòmǐn }
+      - { id: ph-check, en: "Check, please", cn: 买单, say: Mǎi dān }
+  - group: Anywhere
+    items:
+      - { id: ph-restroom, en: Where is the restroom?, cn: 洗手间在哪里？, say: Xǐshǒujiān zài nǎlǐ? }
+      - { id: ph-doctor, en: I need a doctor, cn: 我需要看医生, say: Wǒ xūyào kàn yīshēng }
+
+emergency:
+  - { label: Ambulance, number: "120" }
+  - { label: Police, number: "110" }
+  - { label: Fire, number: "119" }
