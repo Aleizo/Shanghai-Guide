@@ -61,7 +61,7 @@ function parseHours(h, where) {
 }
 
 /* ---------- content ---------- */
-for (const k of ['spots', 'categories', 'days', 'rides', 'checklist', 'phrases', 'emergency']) {
+for (const k of ['spots', 'categories', 'checklist', 'phrases']) {
   if (!Array.isArray(g[k])) { fail(`缺少 ${k} 这一部分`); }
 }
 if (errors.length) stop();
@@ -78,25 +78,22 @@ g.spots = g.spots.filter((s, i) => {
   for (const k of ['name', 'cn', 'summary', 'price', 'address', 'address_cn', 'why', 'tip'])
     if (!s[k]) fail(`${where}：缺少 ${k}`);
   if (!cats.includes(s.category)) fail(`${where}：category "${s.category}" 不存在，可用 ${cats.join(' / ')}`);
-  if (!g.areas?.[s.area]) fail(`${where}：area "${s.area}" 不存在，可用 ${Object.keys(g.areas || {}).join(' / ')}`);
   s.week = parseHours(s.hours, where);
   delete s.hours;
   if (s.last_entry) s.last_entry = mins(s.last_entry, where);
-  s.good ||= [];
   if (s.photo && !fs.existsSync(at('photos', s.photo))) {
-    console.warn(`! ${where}：photos/${s.photo} 不存在，先用文字封面代替`);
+    console.warn(`! ${where}：photos/${s.photo} 不存在，页面上会空着，请补一张`);
     delete s.photo;
   }
   if (s.photo && fs.statSync(at('photos', s.photo)).size > 1.5e6)
     console.warn(`! ${where}：photos/${s.photo} 超过 1.5 MB，手机上会很慢，建议压缩`);
   return true;
 });
-for (const d of g.days) {
-  d.stops = (d.stops || []).filter(s => !hidden.has(s.spot));
-  for (const s of d.stops) if (s.spot && !seen.has(s.spot)) fail(`路线 ${d.title}：找不到地点 "${s.spot}"`);
-}
-g.hotels ||= [];
-for (const h of g.hotels) if (!h.name || !h.cn || !h.address_cn) fail(`hotels：每家都要有 name、cn、address_cn`);
+const cover = (f, where) => {
+  if (!f || !fs.existsSync(at('photos', f))) fail(`${where}：photos/${f} 不存在，先把照片传上去`);
+};
+cover(g.cover, 'cover');
+for (const c of g.categories) cover(c.photo, `分类 ${c.title}`);
 if (errors.length) stop();
 
 /* ---------- output ---------- */
@@ -104,11 +101,10 @@ const single = process.argv.indexOf('--single');
 const b64 = (p, type) => `data:${type};base64,${fs.readFileSync(p).toString('base64')}`;
 const mime = p => ({ '.png': 'image/png', '.webp': 'image/webp' }[path.extname(p).toLowerCase()] || 'image/jpeg');
 let css = read('src/style.css');
+const photos = [...new Set([g.cover, ...g.categories.map(c => c.photo), ...g.spots.map(s => s.photo)])].filter(Boolean);
 if (single > 0) {
   css = css.replace(/url\(fonts\/([\w.]+)\)/g, (_, f) => `url(${b64(at('src/fonts', f), 'font/woff2')})`);
-  for (const s of g.spots) if (s.photo) s.photo = b64(at('photos', s.photo), mime(s.photo));
-} else {
-  for (const s of g.spots) if (s.photo) s.photo = `photos/${s.photo}`;
+  g.photos = Object.fromEntries(photos.map(f => [f, b64(at('photos', f), mime(f))]));
 }
 const fill = (html, map) => html.replace(/\/\*\{(\w+)\}\*\/|\{\{(\w+)\}\}/g, (_, a, b) => map[a || b]);
 const html = fill(read('src/index.html'), {
@@ -129,14 +125,13 @@ if (single > 0) {
   fs.cpSync(at('src/fonts'), path.join(out, 'fonts'), { recursive: true });
   fs.cpSync(at('src/icons'), path.join(out, 'icons'), { recursive: true });
   fs.copyFileSync(at('src/manifest.webmanifest'), path.join(out, 'manifest.webmanifest'));
-  const photos = g.spots.filter(s => s.photo).map(s => s.photo);
-  if (photos.length) fs.mkdirSync(path.join(out, 'photos'));
-  for (const p of photos) fs.copyFileSync(at(p), path.join(out, p));
-  const files = ['./', 'fonts/inter.woff2', 'fonts/playfair.woff2', ...photos];
+  fs.mkdirSync(path.join(out, 'photos'));
+  for (const p of photos) fs.copyFileSync(at('photos', p), path.join(out, 'photos', p));
+  const files = ['./', 'fonts/inter.woff2', 'fonts/playfair.woff2', ...photos.map(p => `photos/${p}`)];
   const hash = crypto.createHash('sha256').update(html);
-  for (const p of photos) hash.update(fs.readFileSync(at(p)));
+  for (const p of photos) hash.update(fs.readFileSync(at('photos', p)));
   fs.writeFileSync(path.join(out, 'sw.js'), fill(read('src/sw.js'), {
     version: hash.digest('hex').slice(0, 10), files: JSON.stringify(files),
   }));
 }
-console.log(`✓ ${g.spots.length} 个地点，${g.days.length} 条路线，${hidden.size} 个已隐藏`);
+console.log(`✓ ${g.spots.length} 个地点，${hidden.size} 个已隐藏`);
